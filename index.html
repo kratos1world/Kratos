@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kratos Study Companion</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#17123f"><link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#17123f;--bg:#f3f4fb;--card:#fff;--v:#4b2be0;--mint:#0fbf8f;--gold:#ffb627;--coral:#ff5d6c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,sans-serif;padding-bottom:80px}
+main{max-width:480px;margin:auto;padding:14px}h1,h2{font-family:Georgia,serif;margin:8px 0}
+.hero{background:linear-gradient(135deg,#17123f,#4b2be0);color:#fff;border-radius:22px;padding:20px;border-bottom:6px solid var(--gold)}
+.big{font:700 44px Georgia,serif}.c{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;border-left:5px solid var(--v)}
+.c:nth-of-type(3n){border-color:var(--mint)}.c:nth-of-type(3n+1){border-color:var(--coral)}
+button,select,input{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #c9c7e0;margin:5px 0;background:#fff;color:var(--ink)}
+.go{background:var(--v);color:#fff;border:0;font-weight:700}.opt{text-align:left}.sel{background:var(--gold);border-color:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--ink);padding:6px}nav button{background:none;border:0;color:#fff;font-size:13px;padding:8px 0}nav .on{color:var(--gold);font-weight:700}
+.bar{height:10px;background:#e4e2f5;border-radius:9px}.bar i{display:block;height:100%;background:var(--mint);border-radius:9px}
+#t{position:sticky;top:0;background:var(--coral);color:#fff;text-align:center;border-radius:10px;font-weight:700;padding:8px}
+</style></head><body><main id="m"></main><nav id="n"></nav>
+<script>
+// [subject, topic, question, CORRECT, wrong, wrong, wrong, explanation]
+const Q=[
+["English","Lexis","Choose the word nearest in meaning to 'candid'.","frank","secret","sweet","careless","Candid means open and honest, so 'frank' fits. The others do not describe honesty."],
+["English","Structure","Neither of the boys ___ present.","was","were","are","have been","'Neither of' takes a singular verb in formal English. The other choices are plural."],
+["English","Oral English","Where is the main stress in 'photography'?","second syllable","first syllable","third syllable","fourth syllable","It is pho-TOG-ra-phy. 'PHOtograph' is stressed first, but adding -y moves the stress."],
+["Mathematics","Quadratics","Solve x² − 5x + 6 = 0.","2 and 3","−2 and −3","1 and 6","−1 and 6","(x−2)(x−3)=0. The roots must add to 5 and multiply to 6."],
+["Mathematics","Indices","If 2ˣ = 32, find x.","5","4","6","16","32 = 2×2×2×2×2 = 2⁵. 16 comes from wrongly dividing 32 by 2."],
+["Mathematics","Statistics","Find the mean of 4, 8, 6, 10, 12.","8","6","10","40","Total 40 ÷ 5 = 8. 40 is only the sum."],
+["Physics","Mechanics","Force needed to give 5 kg an acceleration of 4 m/s²?","20 N","9 N","1.25 N","0.8 N","F = ma = 5×4. The others add or divide instead of multiplying."],
+["Physics","Electricity","12 V is applied across 4 Ω. The current is:","3 A","48 A","8 A","16 A","I = V/R = 12/4. 48 multiplies, 8 subtracts, 16 adds."],
+["Physics","Measurement","Which is a vector quantity?","Velocity","Speed","Mass","Temperature","A vector has size and direction. The others have size only."],
+["Chemistry","Atomic structure","The atomic number of an element is its number of:","protons","neutrons","protons plus neutrons","shells","Protons define the element. Protons plus neutrons is the mass number."],
+["Chemistry","Acids and bases","A neutral solution at 25 °C has a pH of:","7","0","1","14","7 is neutral. 0 and 1 are strongly acidic; 14 is strongly alkaline."],
+["Biology","Cell","Which organelle is the main site of aerobic respiration?","Mitochondrion","Ribosome","Nucleus","Vacuole","Mitochondria release energy. Ribosomes make protein, the nucleus controls, vacuoles store."],
+["Biology","Ecology","Organisms that make their own food are:","producers","consumers","decomposers","parasites","Producers make food, mostly by photosynthesis. The others depend on other organisms."],
+["Biology","Nutrition","Which food class is mainly used for growth and repair?","Protein","Carbohydrate","Fat","Water","Proteins build tissue. Carbohydrates and fats mainly supply energy."],
+["Economics","Basic concepts","The next best alternative given up is called:","opportunity cost","money cost","fixed cost","variable cost","Opportunity cost is about the choice sacrificed. The others are spending measures."],
+["Government","Constitution","Separation of powers is most associated with:","Montesquieu","Karl Marx","A. V. Dicey","Max Weber","Montesquieu developed it. Dicey: rule of law. Weber: bureaucracy. Marx: class struggle."],
+["Digital Technology","Hardware","Which part processes instructions?","CPU","Monitor","Hard disk","Keyboard","The CPU executes instructions. The others display, store or input."],
+["Digital Technology","Safety","A fake message that tricks you into giving a password is:","phishing","debugging","formatting","encrypting","Phishing is deception to steal details. The others are normal computer tasks."],
+["English", "Lexis", "'Diligent' means nearly the same as:", "hardworking", "lazy", "clever", "quiet", "Diligent describes steady, careful effort."],
+["English", "Lexis", "Nearest in meaning to 'abundant':", "plentiful", "scarce", "costly", "useful", "Abundant means more than enough."],
+["English", "Lexis", "Nearest in meaning to 'reluctant':", "unwilling", "eager", "angry", "tired", "A reluctant person does not want to act."],
+["English", "Lexis", "Opposite of 'expand':", "contract", "extend", "explain", "increase", "To contract is to become smaller."],
+["English", "Lexis", "Opposite of 'generous':", "stingy", "kind", "wealthy", "gentle", "A stingy person is unwilling to give."],
+["English", "Lexis", "Opposite of 'ancient':", "modern", "old", "historic", "aged", "Modern refers to the present time."],
+["English", "Lexis", "Opposite of 'victory':", "defeat", "triumph", "success", "contest", "Defeat means losing."],
+["English", "Structure", "The news ___ surprising.", "is", "are", "were", "have been", "'News' looks plural but takes a singular verb."],
+["English", "Structure", "She has lived here ___ 2019.", "since", "for", "from", "during", "'Since' marks a starting point; 'for' marks a length of time."],
+["English", "Structure", "If I ___ you, I would study tonight.", "were", "am", "was being", "have been", "Imaginary conditions use 'were'."],
+["English", "Structure", "He is good ___ Mathematics.", "at", "in", "on", "with", "The fixed expression is 'good at'."],
+["English", "Structure", "By next June, we ___ our exams.", "will have written", "have written", "wrote", "had written", "An action completed before a future time takes the future perfect."],
+["English", "Structure", "The teacher, with her pupils, ___ here.", "is", "are", "were", "have been", "The subject is 'the teacher'; 'with her pupils' does not make it plural."],
+["English", "Structure", "You came early, ___?", "didn't you", "did you", "don't you", "weren't you", "A positive past statement takes a negative past tag."],
+["English", "Structure", "I look forward to ___ you.", "seeing", "see", "saw", "seen", "'To' is a preposition here, so the -ing form follows."],
+["English", "Structure", "Hardly had we arrived ___ it began to rain.", "when", "than", "then", "that", "'Hardly' pairs with 'when'; 'no sooner' pairs with 'than'."],
+["English", "Oral English", "Which word has a silent 'b'?", "comb", "cab", "bulb", "rub", "The b after m in 'comb' is not sounded."],
+["English", "Oral English", "Which word has a silent 'k'?", "knee", "keep", "sky", "bake", "'Kn' at the start of a word sounds like n."],
+["English", "Oral English", "Which word rhymes with 'seat'?", "meet", "set", "sit", "great", "'Seat' and 'meet' share the long ee sound."],
+["English", "Oral English", "Which word rhymes with 'said'?", "bed", "paid", "maid", "raid", "'Said' is pronounced 'sed'."],
+["English", "Oral English", "The 'ch' in 'chemistry' sounds like:", "k", "sh", "ch in 'chair'", "j", "In this word of Greek origin, 'ch' sounds like k."],
+["English", "Oral English", "Where is the main stress in 'education'?", "third syllable", "first syllable", "second syllable", "fourth syllable", "It is ed-u-CA-tion."]];
+const SUB=[...new Set(Q.map(q=>q[0]))];
+let D={tries:[],plan:[]};try{Object.assign(D,JSON.parse(localStorage.kratos||"{}"))}catch(e){}
+const save=()=>{try{localStorage.kratos=JSON.stringify(D)}catch(e){}};
+if(!D.dev){D.dev=Math.random().toString(36).slice(2,8).toUpperCase();save()}
+function sig(s){let h=2166136261;for(const c of s+"|FATOM-4dc3ac5c9d89af89")h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36).toUpperCase()}
+const open=()=>D.pin||(D.trial&&Date.now()-D.trial<14*864e5);
+const esc=s=>String(s).replace(/[<>&"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const $=i=>document.getElementById(i),opts=a=>a.map(x=>`<option>${x}</option>`).join("");
+const avg=a=>a.length?Math.round(a.reduce((n,t)=>n+t.ok,0)/a.reduce((n,t)=>n+t.n,0)*100):0;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let tab="Home",ex=null,tick;
+function go(t){tab=t;clearInterval(tick);ex=null;draw()}
+function draw(){
+ const m=$("m");
+ if(!open()){$("n").innerHTML="";m.innerHTML=`<div class="hero"><h1>Kratos</h1>Practise better for JAMB and WAEC.</div><div class="c">Give your school this device ID:<div class="big">${D.dev}</div><input id="pin" placeholder="PIN e.g. KAD-001-XXXXXXX"><button class="go" onclick="unlock()">Unlock app</button><button onclick="D.trial=D.trial||Date.now();save();open()?draw():alert('Your free trial has ended. Enter a PIN.')">Start 14-day free trial</button></div>`;return}
+ $("n").innerHTML=["Home","Syllabus","Exam","Plan","Progress"].map(t=>`<button class="${t==tab?'on':''}" onclick="go('${t}')">${t}</button>`).join("");
+ const n=D.tries.reduce((s,t)=>s+t.n,0);
+ if(tab=="Home")m.innerHTML=`<div class="hero">Your average score<div class="big">${avg(D.tries)}%</div>${n} questions practised</div><div class="c"><h2>Today</h2>${esc(D.plan[(new Date().getDay()+6)%7]||"Create your timetable under Plan.")}</div><button class="go" onclick="go('Exam')">Start practice</button>`+(D.pin?"":`<div class="c">Your device ID<div class="big">${D.dev}</div><input id="pin" placeholder="Enter your school PIN"><button class="go" onclick="unlock()">Unlock for the year</button></div>`);
+ if(tab=="Syllabus")m.innerHTML=`<h2>Syllabus (sample outline)</h2>${SUB.map(s=>`<div class="c"><b>${s}</b><br>${[...new Set(Q.filter(q=>q[0]==s).map(q=>q[1]))].join(", ")}</div>`).join("")}<h2>Course subject combinations</h2><div class="c"><b>Medicine:</b> English, Physics, Chemistry, Biology</div><div class="c"><b>Engineering:</b> English, Mathematics, Physics, Chemistry</div><p>Confirm every combination and topic in the current JAMB brochure and syllabus.</p>`;
+ if(tab=="Exam")m.innerHTML=`<h2>Exam mode</h2><label>Subject<select id="s">${opts(["All subjects",...SUB])}</select></label><label>Number of questions<input id="num" type="number" value="10" min="1"></label><label>Minutes<input id="min" type="number" value="10" min="1"></label><button class="go" onclick="start()">Start exam</button>`;
+ if(tab=="Plan")m.innerHTML=`<h2>Study planner</h2><label>Weakest subject<select id="w">${opts(SUB)}</select></label><label>Months to exam<input id="mo" type="number" value="3" min="1"></label><label>Daily reading time<input id="tm" type="time" value="16:00"></label><button class="go" onclick="plan()">Create timetable</button>${D.plan.map(p=>`<div class="c">${esc(p)}</div>`).join("")}${D.plan.length?'<button onclick="alarms()">Add reminders to phone calendar</button>':''}`;
+ if(tab=="Progress"){const r=SUB.map(s=>[s,D.tries.filter(t=>t.s==s)]).filter(x=>x[1].length);
+  const msg=`Kratos report: ${n} questions practised, average score ${avg(D.tries)}%.`;
+  m.innerHTML=`<h2>Progress</h2>${r.map(([s,a])=>`<div class="c">${s}: ${avg(a)}%<div class="bar"><i style="width:${avg(a)}%"></i></div></div>`).join("")||"<p>Take an exam to see your scores here.</p>"}<a href="sms:?body=${encodeURIComponent(msg)}"><button class="go">Send report to parent by SMS</button></a>`}
+}
+function unlock(){const p=$("pin").value.trim().toUpperCase(),i=p.lastIndexOf("-"),serial=p.slice(0,i);
+ if(i>0&&p.slice(i+1)==sig(serial+D.dev)){D.pin=p;save();draw()}else alert("This PIN does not match this phone. Check it with your school.")}
+function start(){const s=$("s").value,pool=mix(Q.filter(q=>s=="All subjects"||q[0]==s)).slice(0,Math.max(1,+$("num").value||10));
+ ex={q:pool.map(q=>({q,o:mix(q.slice(3,7))})),a:[],end:Date.now()+Math.max(1,+$("min").value||10)*6e4};
+ $("m").innerHTML=`<div id="t"></div>`+ex.q.map((x,i)=>`<div class="c"><b>${i+1}. ${x.q[2]}</b>${x.o.map((o,j)=>`<button class="opt" onclick="pick(this,${i},${j})">${o}</button>`).join("")}</div>`).join("")+`<button class="go" onclick="finish()">Finish exam</button>`;
+ const run=()=>{const l=Math.max(0,Math.ceil((ex.end-Date.now())/1000));$("t").textContent=`Time left ${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`;if(!l)finish()};tick=setInterval(run,500);run();scrollTo(0,0)}
+function pick(b,i,j){[...b.parentNode.querySelectorAll("button")].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");ex.a[i]=j}
+function finish(){clearInterval(tick);let ok=0;const by={};
+ const rev=ex.q.map((x,i)=>{const y=x.o[ex.a[i]],r=y==x.q[3],s=x.q[0];by[s]=by[s]||{s,ok:0,n:0};by[s].n++;if(r){ok++;by[s].ok++}return`<div class="c"><b>${r?"✅":"❌"} ${x.q[2]}</b><br>Your answer: ${y||"none"}<br>Correct: ${x.q[3]}<br>${x.q[7]}</div>`}).join("");
+ D.tries.push(...Object.values(by));save();
+ $("m").innerHTML=`<div class="hero">You scored<div class="big">${ok}/${ex.q.length}</div>${Math.round(ok/ex.q.length*100)}%</div>${rev}<button class="go" onclick="go('Home')">Done</button>`;scrollTo(0,0)}
+function plan(){const w=$("w").value,o=SUB.filter(s=>s!=w),t=$("tm").value||"16:00",days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+ D.time=t;D.months=+$("mo").value||3;D.plan=days.map((d,i)=>`${d} ${t}: ${i%2==0&&i<6?w:i==6?"Timed mock exam":o[(i>>1)%o.length]}`);
+ // second pass of other subjects on Saturday
+ D.plan[5]=`Sat ${t}: ${o[2%o.length]}`;save();draw()}
+function alarms(){const p=n=>String(n).padStart(2,"0");let c="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//FATOMs//Kratos//EN\r\n";
+ D.plan.forEach((x,i)=>{const d=new Date();d.setDate(d.getDate()+(i-(d.getDay()+6)%7+7)%7);
+  c+=`BEGIN:VEVENT\r\nUID:kratos${i}-${D.dev}\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,"")}\r\nDTSTART:${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${D.time.replace(":","")}00\r\nDURATION:PT1H\r\nRRULE:FREQ=WEEKLY;COUNT=${Math.round(D.months*4.3)}\r\nSUMMARY:${x.split(": ")[1]} (Kratos)\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Time to read\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c+"END:VCALENDAR"],{type:"text/calendar"}));a.download="kratos-timetable.ics";a.click()}
+draw();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
