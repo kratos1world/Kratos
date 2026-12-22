@@ -15,25 +15,24 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--ink);pa
 </style></head><body><main id="m"></main><nav id="n"></nav>
 <script>
 // [subject, topic, question, CORRECT, wrong, wrong, wrong, explanation]
-const Q=[
-["English","Lexis","Choose the word nearest in meaning to 'candid'.","frank","secret","sweet","careless","Candid means open and honest, so 'frank' fits. The others do not describe honesty."],
-["English","Structure","Neither of the boys ___ present.","was","were","are","have been","'Neither of' takes a singular verb in formal English. The other choices are plural."],
-["English","Oral English","Where is the main stress in 'photography'?","second syllable","first syllable","third syllable","fourth syllable","It is pho-TOG-ra-phy. 'PHOtograph' is stressed first, but adding -y moves the stress."],
-["Mathematics","Quadratics","Solve x² − 5x + 6 = 0.","2 and 3","−2 and −3","1 and 6","−1 and 6","(x−2)(x−3)=0. The roots must add to 5 and multiply to 6."],
-["Mathematics","Indices","If 2ˣ = 32, find x.","5","4","6","16","32 = 2×2×2×2×2 = 2⁵. 16 comes from wrongly dividing 32 by 2."],
-["Mathematics","Statistics","Find the mean of 4, 8, 6, 10, 12.","8","6","10","40","Total 40 ÷ 5 = 8. 40 is only the sum."],
-["Physics","Mechanics","Force needed to give 5 kg an acceleration of 4 m/s²?","20 N","9 N","1.25 N","0.8 N","F = ma = 5×4. The others add or divide instead of multiplying."],
-["Physics","Electricity","12 V is applied across 4 Ω. The current is:","3 A","48 A","8 A","16 A","I = V/R = 12/4. 48 multiplies, 8 subtracts, 16 adds."],
-["Physics","Measurement","Which is a vector quantity?","Velocity","Speed","Mass","Temperature","A vector has size and direction. The others have size only."],
-["Chemistry","Atomic structure","The atomic number of an element is its number of:","protons","neutrons","protons plus neutrons","shells","Protons define the element. Protons plus neutrons is the mass number."],
-["Chemistry","Acids and bases","A neutral solution at 25 °C has a pH of:","7","0","1","14","7 is neutral. 0 and 1 are strongly acidic; 14 is strongly alkaline."],
-["Biology","Cell","Which organelle is the main site of aerobic respiration?","Mitochondrion","Ribosome","Nucleus","Vacuole","Mitochondria release energy. Ribosomes make protein, the nucleus controls, vacuoles store."],
-["Biology","Ecology","Organisms that make their own food are:","producers","consumers","decomposers","parasites","Producers make food, mostly by photosynthesis. The others depend on other organisms."],
-["Biology","Nutrition","Which food class is mainly used for growth and repair?","Protein","Carbohydrate","Fat","Water","Proteins build tissue. Carbohydrates and fats mainly supply energy."],
-["Economics","Basic concepts","The next best alternative given up is called:","opportunity cost","money cost","fixed cost","variable cost","Opportunity cost is about the choice sacrificed. The others are spending measures."],
-["Government","Constitution","Separation of powers is most associated with:","Montesquieu","Karl Marx","A. V. Dicey","Max Weber","Montesquieu developed it. Dicey: rule of law. Weber: bureaucracy. Marx: class struggle."],
-["Digital Technology","Hardware","Which part processes instructions?","CPU","Monitor","Hard disk","Keyboard","The CPU executes instructions. The others display, store or input."],
-["Digital Technology","Safety","A fake message that tricks you into giving a password is:","phishing","debugging","formatting","encrypting","Phishing is deception to steal details. The others are normal computer tasks."],
+const Q=[["English", "Lexis", "Choose the word nearest in meaning to 'candid'.", "frank", "secret", "sweet", "careless", "Candid means open and honest, so 'frank' fits. The others do not describe honesty."],
+["English", "Structure", "Neither of the boys ___ present.", "was", "were", "are", "have been", "'Neither of' takes a singular verb in formal English. The other choices are plural."],
+["English", "Oral English", "Where is the main stress in 'photography'?", "second syllable", "first syllable", "third syllable", "fourth syllable", "It is pho-TOG-ra-phy. 'PHOtograph' is stressed first, but adding -y moves the stress."],
+["Mathematics", "Algebra", "Solve x² − 5x + 6 = 0.", "2 and 3", "−2 and −3", "1 and 6", "−1 and 6", "(x−2)(x−3)=0. The roots must add to 5 and multiply to 6."],
+["Mathematics", "Number", "If 2ˣ = 32, find x.", "5", "4", "6", "16", "32 = 2×2×2×2×2 = 2⁵. 16 comes from wrongly dividing 32 by 2."],
+["Mathematics", "Statistics", "Find the mean of 4, 8, 6, 10, 12.", "8", "6", "10", "40", "Total 40 ÷ 5 = 8. 40 is only the sum."],
+["Physics", "Mechanics", "Force needed to give 5 kg an acceleration of 4 m/s²?", "20 N", "9 N", "1.25 N", "0.8 N", "F = ma = 5×4. The others add or divide instead of multiplying."],
+["Physics", "Electricity", "12 V is applied across 4 Ω. The current is:", "3 A", "48 A", "8 A", "16 A", "I = V/R = 12/4. 48 multiplies, 8 subtracts, 16 adds."],
+["Physics", "Measurement", "Which is a vector quantity?", "Velocity", "Speed", "Mass", "Temperature", "A vector has size and direction. The others have size only."],
+["Chemistry", "Atomic structure", "The atomic number of an element is its number of:", "protons", "neutrons", "protons plus neutrons", "shells", "Protons define the element. Protons plus neutrons is the mass number."],
+["Chemistry", "Acids and bases", "A neutral solution at 25 °C has a pH of:", "7", "0", "1", "14", "7 is neutral. 0 and 1 are strongly acidic; 14 is strongly alkaline."],
+["Biology", "Cell", "Which organelle is the main site of aerobic respiration?", "Mitochondrion", "Ribosome", "Nucleus", "Vacuole", "Mitochondria release energy. Ribosomes make protein, the nucleus controls, vacuoles store."],
+["Biology", "Ecology", "Organisms that make their own food are:", "producers", "consumers", "decomposers", "parasites", "Producers make food, mostly by photosynthesis. The others depend on other organisms."],
+["Biology", "Nutrition", "Which food class is mainly used for growth and repair?", "Protein", "Carbohydrate", "Fat", "Water", "Proteins build tissue. Carbohydrates and fats mainly supply energy."],
+["Economics", "Basic concepts", "The next best alternative given up is called:", "opportunity cost", "money cost", "fixed cost", "variable cost", "Opportunity cost is about the choice sacrificed. The others are spending measures."],
+["Government", "Constitution", "Separation of powers is most associated with:", "Montesquieu", "Karl Marx", "A. V. Dicey", "Max Weber", "Montesquieu developed it. Dicey: rule of law. Weber: bureaucracy. Marx: class struggle."],
+["Digital Technology", "Hardware", "Which part processes instructions?", "CPU", "Monitor", "Hard disk", "Keyboard", "The CPU executes instructions. The others display, store or input."],
+["Digital Technology", "Safety", "A fake message that tricks you into giving a password is:", "phishing", "debugging", "formatting", "encrypting", "Phishing is deception to steal details. The others are normal computer tasks."],
 ["English", "Lexis", "'Diligent' means nearly the same as:", "hardworking", "lazy", "clever", "quiet", "Diligent describes steady, careful effort."],
 ["English", "Lexis", "Nearest in meaning to 'abundant':", "plentiful", "scarce", "costly", "useful", "Abundant means more than enough."],
 ["English", "Lexis", "Nearest in meaning to 'reluctant':", "unwilling", "eager", "angry", "tired", "A reluctant person does not want to act."],
@@ -62,8 +61,8 @@ const Q=[
 ["Mathematics", "Number", "Simplify √50.", "5√2", "2√5", "25√2", "10√5", "√50 = √25 × √2 = 5√2."],
 ["Mathematics", "Number", "Find log₁₀ 1000.", "3", "2", "10", "100", "10³ = 1000."],
 ["Mathematics", "Number", "Convert 1011 (base two) to base ten.", "11", "9", "13", "7", "8 + 0 + 2 + 1 = 11."],
-["Mathematics", "Commercial arithmetic", "Simple interest on ₦5,000 at 4% a year for 3 years is:", "₦600", "₦200", "₦1,200", "₦5,600", "I = PRT/100 = 5000×4×3/100 = 600."],
-["Mathematics", "Commercial arithmetic", "A price rises from ₦800 to ₦1,000. The percentage increase is:", "25%", "20%", "200%", "80%", "The rise of 200 divided by the original 800 is 25%."],
+["Mathematics", "Number", "Simple interest on ₦5,000 at 4% a year for 3 years is:", "₦600", "₦200", "₦1,200", "₦5,600", "I = PRT/100 = 5000×4×3/100 = 600."],
+["Mathematics", "Number", "A price rises from ₦800 to ₦1,000. The percentage increase is:", "25%", "20%", "200%", "80%", "The rise of 200 divided by the original 800 is 25%."],
 ["Mathematics", "Geometry", "The sum of the interior angles of a hexagon is:", "720°", "360°", "540°", "900°", "(n − 2)×180 = 4×180 = 720°."],
 ["Mathematics", "Geometry", "Area of a circle of radius 7 cm (π = 22/7):", "154 cm²", "44 cm²", "49 cm²", "308 cm²", "πr² = 22/7 × 49 = 154. 44 is the circumference."],
 ["Mathematics", "Geometry", "The two shorter sides of a right triangle are 6 cm and 8 cm. The hypotenuse is:", "10 cm", "14 cm", "100 cm", "7 cm", "√(36 + 64) = 10."],
@@ -131,7 +130,283 @@ const Q=[
 ["Mathematics", "Algebra", "y varies directly as x, and y = 10 when x = 2. Find y when x = 9.", "45", "17", "9", "50", "y = kx with k = 5, so y = 5×9 = 45."],
 ["Mathematics", "Algebra", "y varies directly as x, and y = 24 when x = 6. Find y when x = 11.", "44", "29", "11", "48", "y = kx with k = 4, so y = 4×11 = 44."],
 ["Mathematics", "Algebra", "y varies inversely as x, and y = 6 when x = 4. Find y when x = 8.", "3", "12", "24", "8", "xy = 24, so y = 24 ÷ 8 = 3."],
-["Mathematics", "Algebra", "y varies inversely as x, and y = 9 when x = 4. Find y when x = 12.", "3", "27", "36", "12", "xy = 36, so y = 36 ÷ 12 = 3."]];
+["Mathematics", "Algebra", "y varies inversely as x, and y = 9 when x = 4. Find y when x = 12.", "3", "27", "36", "12", "xy = 36, so y = 36 ÷ 12 = 3."],
+["Mathematics", "Number", "Find 10% of 80.", "8", "9", "7", "10", "10/100 × 80 = 8."],
+["Mathematics", "Number", "Simplify √12.", "2√3", "3√2", "4√3", "3√3", "√12 = √4 × √3 = 2√3."],
+["Mathematics", "Number", "Find the logarithm of 27 to base 3.", "3", "4", "2", "5", "3 raised to 3 is 27."],
+["Mathematics", "Number", "Evaluate 1/3 + 1/4.", "7/12", "2/7", "1/12", "2/3", "Use the common denominator 12: the sum is 7/12."],
+["Mathematics", "Geometry", "Two angles of a triangle are 35° and 43°. Find the third.", "102°", "78°", "282°", "103°", "Angles of a triangle add to 180°."],
+["Mathematics", "Geometry", "Each exterior angle of a regular 5-sided polygon is:", "72°", "108°", "73°", "71°", "360° ÷ 5 = 72°."],
+["Mathematics", "Geometry", "Volume of a cuboid 3 cm by 5 cm by 2 cm:", "30 cm³", "31 cm³", "29 cm³", "32 cm³", "Volume = length × breadth × height."],
+["Mathematics", "Geometry", "Circumference of a circle of radius 7 cm (π = 22/7):", "44 cm", "22 cm", "154 cm", "45 cm", "2πr = 2 × 22/7 × 7 = 44."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 3/5. Find cos θ.", "4/5", "3/5", "3/4", "4/3", "The triangle has opposite 3, adjacent 4 and hypotenuse 5."],
+["Mathematics", "Trigonometry", "θ is acute and cos θ = 4/5. Find tan θ.", "3/4", "3/5", "4/5", "4/3", "The triangle has opposite 3, adjacent 4 and hypotenuse 5."],
+["Mathematics", "Trigonometry", "θ is acute and tan θ = 3/4. Find sin θ.", "3/5", "4/5", "3/4", "4/3", "The triangle has opposite 3, adjacent 4 and hypotenuse 5."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 1) and (4, 7).", "2", "3", "1", "4", "(change in y) ÷ (change in x) = 6/3 = 2."],
+["Mathematics", "Coordinate geometry", "Midpoint of (1, 3) and (5, 9):", "(3, 6)", "(6, 3)", "(2, 3)", "(6, 12)", "Average the x values and the y values."],
+["Mathematics", "Coordinate geometry", "Distance between (0, 0) and (3, 4):", "5 units", "7 units", "25 units", "6 units", "Use √(x² + y²)."],
+["Mathematics", "Calculus", "Differentiate y = 2x^3 with respect to x.", "6x^2", "2x^2", "6x^3", "6x^4", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 2x, find dy/dx at x = 1.", "4", "3", "2", "5", "dy/dx = 2x + 2."],
+["Mathematics", "Calculus", "Evaluate the integral of 2x from x = 1 to x = 3.", "8", "9", "4", "7", "The integral is x²: 9 − 1 = 8."],
+["Mathematics", "Statistics", "Find the mean of 8, 1, 4, 13, 4.", "6", "7", "5", "8", "The total is 30; divide by 5."],
+["Mathematics", "Statistics", "Find the mode of 8, 1, 4, 13, 4.", "4", "5", "3", "6", "4 appears most often."],
+["Mathematics", "Statistics", "Find the range of 8, 1, 4, 13, 4.", "12", "13", "1", "11", "Range = highest minus lowest."],
+["Mathematics", "Probability", "A bag has 2 red and 5 blue balls. One is picked at random. P(red) is:", "2/7", "5/7", "2/5", "1/2", "2 out of 7 balls are red."],
+["Mathematics", "Probability", "A bag has 2 red and 5 blue balls. One is picked at random. P(blue) is:", "5/7", "2/7", "2/5", "1/2", "5 out of 7 balls are blue."],
+["Mathematics", "Probability", "A number is chosen from 1 to 15. The probability that it is a multiple of 5 is:", "1/5", "1/3", "4/5", "1/10", "There are 3 multiples out of 15."],
+["Mathematics", "Probability", "The probability of rain is 1/11. The probability of no rain is:", "10/11", "1/11", "5/11", "15/22", "Subtract from 1."],
+["Mathematics", "Sequences", "Find the 12th term of the A.P. with first term 2 and common difference 3.", "35", "38", "36", "34", "a + 11d = 2 + 33."],
+["Mathematics", "Sequences", "Sum of the first 10 terms of the A.P. with a = 2, d = 3:", "155", "310", "29", "156", "S = n/2 × [2a + (n − 1)d]."],
+["Mathematics", "Sequences", "Find the 5th term of the G.P. with first term 1 and common ratio 2.", "16", "32", "10", "17", "ar^4 = 1 × 16."],
+["Mathematics", "Sets", "n(A) = 12, n(B) = 9, n(A∩B) = 2. Find n(A∪B).", "19", "21", "23", "20", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 1 element(s)?", "2", "1", "3", "4", "The number of subsets is 2 raised to 1."],
+["Mathematics", "Sets", "In a class of 31, 13 offer French. How many do not?", "18", "13", "31", "19", "Subtract those who offer it from the total."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (3, 1) and (2, 2):", "4", "8", "5", "3", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (5, 12).", "13", "17", "7", "14", "Use √(x² + y²)."],
+["Mathematics", "Matrices and vectors", "a = (1, 2) and b = (3, 2). Find a + b.", "(4, 4)", "(3, 5)", "(3, 4)", "(-2, 0)", "Add matching components."],
+["Mathematics", "Number", "Find 15% of 120.", "18", "19", "17", "20", "15/100 × 120 = 18."],
+["Mathematics", "Number", "Simplify √45.", "3√5", "5√3", "9√5", "4√5", "√45 = √9 × √5 = 3√5."],
+["Mathematics", "Number", "Find the logarithm of 625 to base 5.", "4", "5", "3", "6", "5 raised to 4 is 625."],
+["Mathematics", "Number", "Evaluate 1/4 + 1/5.", "9/20", "2/9", "1/20", "1/2", "Use the common denominator 20: the sum is 9/20."],
+["Mathematics", "Geometry", "Two angles of a triangle are 40° and 46°. Find the third.", "94°", "86°", "274°", "95°", "Angles of a triangle add to 180°."],
+["Mathematics", "Geometry", "Each exterior angle of a regular 6-sided polygon is:", "60°", "120°", "61°", "59°", "360° ÷ 6 = 60°."],
+["Mathematics", "Geometry", "Volume of a cuboid 4 cm by 6 cm by 3 cm:", "72 cm³", "73 cm³", "71 cm³", "74 cm³", "Volume = length × breadth × height."],
+["Mathematics", "Geometry", "Circumference of a circle of radius 14 cm (π = 22/7):", "88 cm", "44 cm", "616 cm", "89 cm", "2πr = 2 × 22/7 × 14 = 88."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 5/13. Find cos θ.", "12/13", "5/13", "5/12", "12/5", "The triangle has opposite 5, adjacent 12 and hypotenuse 13."],
+["Mathematics", "Trigonometry", "θ is acute and cos θ = 12/13. Find tan θ.", "5/12", "5/13", "12/13", "12/5", "The triangle has opposite 5, adjacent 12 and hypotenuse 13."],
+["Mathematics", "Trigonometry", "θ is acute and tan θ = 5/12. Find sin θ.", "5/13", "12/13", "5/12", "12/5", "The triangle has opposite 5, adjacent 12 and hypotenuse 13."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 2) and (4, 11).", "3", "4", "2", "5", "(change in y) ÷ (change in x) = 9/3 = 3."],
+["Mathematics", "Coordinate geometry", "Midpoint of (2, 4) and (6, 10):", "(4, 7)", "(7, 4)", "(2, 3)", "(8, 14)", "Average the x values and the y values."],
+["Mathematics", "Coordinate geometry", "Distance between (0, 0) and (6, 8):", "10 units", "14 units", "100 units", "11 units", "Use √(x² + y²)."],
+["Mathematics", "Calculus", "Differentiate y = 3x^4 with respect to x.", "12x^3", "3x^3", "12x^4", "12x^5", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 3x, find dy/dx at x = 2.", "7", "10", "4", "8", "dy/dx = 2x + 3."],
+["Mathematics", "Calculus", "Evaluate the integral of 2x from x = 1 to x = 4.", "15", "16", "6", "14", "The integral is x²: 16 − 1 = 15."],
+["Mathematics", "Statistics", "Find the mean of 9, 2, 5, 14, 5.", "7", "8", "6", "9", "The total is 35; divide by 5."],
+["Mathematics", "Statistics", "Find the mode of 9, 2, 5, 14, 5.", "5", "6", "4", "7", "5 appears most often."],
+["Mathematics", "Statistics", "Find the range of 9, 2, 5, 14, 5.", "12", "14", "2", "13", "Range = highest minus lowest."],
+["Mathematics", "Probability", "A bag has 3 red and 6 blue balls. One is picked at random. P(red) is:", "1/3", "2/3", "1/2", "1/6", "3 out of 9 balls are red."],
+["Mathematics", "Probability", "A bag has 3 red and 6 blue balls. One is picked at random. P(blue) is:", "2/3", "1/3", "1/2", "2/9", "6 out of 9 balls are blue."],
+["Mathematics", "Probability", "A number is chosen from 1 to 20. The probability that it is a multiple of 5 is:", "1/5", "1/4", "4/5", "1/3", "There are 4 multiples out of 20."],
+["Mathematics", "Probability", "The probability of rain is 2/11. The probability of no rain is:", "9/11", "2/11", "1/11", "9/22", "Subtract from 1."],
+["Mathematics", "Sequences", "Find the 12th term of the A.P. with first term 3 and common difference 4.", "47", "51", "48", "46", "a + 11d = 3 + 44."],
+["Mathematics", "Sequences", "Sum of the first 10 terms of the A.P. with a = 3, d = 4:", "210", "420", "39", "211", "S = n/2 × [2a + (n − 1)d]."],
+["Mathematics", "Sequences", "Find the 5th term of the G.P. with first term 2 and common ratio 2.", "32", "64", "20", "33", "ar^4 = 2 × 16."],
+["Mathematics", "Sets", "n(A) = 14, n(B) = 10, n(A∩B) = 3. Find n(A∪B).", "21", "24", "27", "22", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 2 element(s)?", "4", "5", "3", "6", "The number of subsets is 2 raised to 2."],
+["Mathematics", "Sets", "In a class of 32, 14 offer French. How many do not?", "18", "14", "32", "19", "Subtract those who offer it from the total."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (4, 2) and (2, 3):", "8", "16", "9", "7", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (10, 24).", "26", "34", "14", "27", "Use √(x² + y²)."],
+["Mathematics", "Matrices and vectors", "a = (2, 3) and b = (3, 2). Find a + b.", "(5, 5)", "(4, 6)", "(6, 6)", "(-1, 1)", "Add matching components."],
+["Mathematics", "Number", "Find 20% of 160.", "32", "33", "31", "34", "20/100 × 160 = 32."],
+["Mathematics", "Number", "Simplify √112.", "4√7", "7√4", "16√7", "5√7", "√112 = √16 × √7 = 4√7."],
+["Mathematics", "Number", "Find the logarithm of 32 to base 2.", "5", "6", "4", "7", "2 raised to 5 is 32."],
+["Mathematics", "Number", "Evaluate 1/5 + 1/6.", "11/30", "2/11", "1/30", "2/5", "Use the common denominator 30: the sum is 11/30."],
+["Mathematics", "Geometry", "Two angles of a triangle are 45° and 49°. Find the third.", "86°", "94°", "266°", "87°", "Angles of a triangle add to 180°."],
+["Mathematics", "Geometry", "Each exterior angle of a regular 8-sided polygon is:", "45°", "135°", "46°", "44°", "360° ÷ 8 = 45°."],
+["Mathematics", "Geometry", "Volume of a cuboid 5 cm by 7 cm by 4 cm:", "140 cm³", "141 cm³", "139 cm³", "142 cm³", "Volume = length × breadth × height."],
+["Mathematics", "Geometry", "Circumference of a circle of radius 21 cm (π = 22/7):", "132 cm", "66 cm", "1386 cm", "133 cm", "2πr = 2 × 22/7 × 21 = 132."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 8/17. Find cos θ.", "15/17", "8/17", "8/15", "15/8", "The triangle has opposite 8, adjacent 15 and hypotenuse 17."],
+["Mathematics", "Trigonometry", "θ is acute and cos θ = 15/17. Find tan θ.", "8/15", "8/17", "15/17", "15/8", "The triangle has opposite 8, adjacent 15 and hypotenuse 17."],
+["Mathematics", "Trigonometry", "θ is acute and tan θ = 8/15. Find sin θ.", "8/17", "15/17", "8/15", "15/8", "The triangle has opposite 8, adjacent 15 and hypotenuse 17."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 3) and (4, 15).", "4", "5", "3", "6", "(change in y) ÷ (change in x) = 12/3 = 4."],
+["Mathematics", "Coordinate geometry", "Midpoint of (3, 5) and (7, 11):", "(5, 8)", "(8, 5)", "(2, 3)", "(10, 16)", "Average the x values and the y values."],
+["Mathematics", "Coordinate geometry", "Distance between (0, 0) and (9, 12):", "15 units", "21 units", "225 units", "16 units", "Use √(x² + y²)."],
+["Mathematics", "Calculus", "Differentiate y = 4x^2 with respect to x.", "8x", "4x", "8x^2", "8x^3", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 4x, find dy/dx at x = 3.", "10", "21", "6", "11", "dy/dx = 2x + 4."],
+["Mathematics", "Calculus", "Evaluate the integral of 2x from x = 1 to x = 5.", "24", "25", "8", "23", "The integral is x²: 25 − 1 = 24."],
+["Mathematics", "Statistics", "Find the mean of 10, 3, 6, 15, 6.", "8", "9", "7", "10", "The total is 40; divide by 5."],
+["Mathematics", "Statistics", "Find the mode of 10, 3, 6, 15, 6.", "6", "7", "5", "8", "6 appears most often."],
+["Mathematics", "Statistics", "Find the range of 10, 3, 6, 15, 6.", "12", "15", "3", "13", "Range = highest minus lowest."],
+["Mathematics", "Probability", "A bag has 4 red and 7 blue balls. One is picked at random. P(red) is:", "4/11", "7/11", "4/7", "1/2", "4 out of 11 balls are red."],
+["Mathematics", "Probability", "A bag has 4 red and 7 blue balls. One is picked at random. P(blue) is:", "7/11", "4/11", "4/7", "1/2", "7 out of 11 balls are blue."],
+["Mathematics", "Probability", "A number is chosen from 1 to 25. The probability that it is a multiple of 5 is:", "1/5", "4/5", "1/3", "1/10", "There are 5 multiples out of 25."],
+["Mathematics", "Probability", "The probability of rain is 3/11. The probability of no rain is:", "8/11", "3/11", "1/11", "4/11", "Subtract from 1."],
+["Mathematics", "Sequences", "Find the 12th term of the A.P. with first term 4 and common difference 5.", "59", "64", "60", "58", "a + 11d = 4 + 55."],
+["Mathematics", "Sequences", "Sum of the first 10 terms of the A.P. with a = 4, d = 5:", "265", "530", "49", "266", "S = n/2 × [2a + (n − 1)d]."],
+["Mathematics", "Sequences", "Find the 5th term of the G.P. with first term 3 and common ratio 2.", "48", "96", "30", "49", "ar^4 = 3 × 16."],
+["Mathematics", "Sets", "n(A) = 16, n(B) = 11, n(A∩B) = 4. Find n(A∪B).", "23", "27", "31", "24", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 3 element(s)?", "8", "9", "6", "7", "The number of subsets is 2 raised to 3."],
+["Mathematics", "Sets", "In a class of 33, 15 offer French. How many do not?", "18", "15", "33", "19", "Subtract those who offer it from the total."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (5, 3) and (2, 4):", "14", "26", "15", "13", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (15, 36).", "39", "51", "21", "40", "Use √(x² + y²)."],
+["Mathematics", "Matrices and vectors", "a = (3, 4) and b = (3, 2). Find a + b.", "(6, 6)", "(5, 7)", "(9, 8)", "(0, 2)", "Add matching components."],
+["Mathematics", "Number", "Find 25% of 200.", "50", "51", "49", "52", "25/100 × 200 = 50."],
+["Mathematics", "Number", "Find the logarithm of 9 to base 3.", "2", "3", "1", "4", "3 raised to 2 is 9."],
+["Mathematics", "Geometry", "Two angles of a triangle are 50° and 52°. Find the third.", "78°", "102°", "258°", "79°", "Angles of a triangle add to 180°."],
+["Mathematics", "Geometry", "Each exterior angle of a regular 9-sided polygon is:", "40°", "140°", "41°", "39°", "360° ÷ 9 = 40°."],
+["Mathematics", "Geometry", "Volume of a cuboid 6 cm by 8 cm by 5 cm:", "240 cm³", "241 cm³", "239 cm³", "242 cm³", "Volume = length × breadth × height."],
+["Mathematics", "Geometry", "Circumference of a circle of radius 28 cm (π = 22/7):", "176 cm", "88 cm", "2464 cm", "177 cm", "2πr = 2 × 22/7 × 28 = 176."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 7/25. Find cos θ.", "24/25", "7/25", "7/24", "24/7", "The triangle has opposite 7, adjacent 24 and hypotenuse 25."],
+["Mathematics", "Trigonometry", "θ is acute and cos θ = 24/25. Find tan θ.", "7/24", "7/25", "24/25", "24/7", "The triangle has opposite 7, adjacent 24 and hypotenuse 25."],
+["Mathematics", "Trigonometry", "θ is acute and tan θ = 7/24. Find sin θ.", "7/25", "24/25", "7/24", "24/7", "The triangle has opposite 7, adjacent 24 and hypotenuse 25."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 4) and (4, 19).", "5", "6", "4", "7", "(change in y) ÷ (change in x) = 15/3 = 5."],
+["Mathematics", "Coordinate geometry", "Midpoint of (4, 6) and (8, 12):", "(6, 9)", "(9, 6)", "(2, 3)", "(12, 18)", "Average the x values and the y values."],
+["Mathematics", "Coordinate geometry", "Distance between (0, 0) and (12, 16):", "20 units", "28 units", "400 units", "21 units", "Use √(x² + y²)."],
+["Mathematics", "Calculus", "Differentiate y = 5x^3 with respect to x.", "15x^2", "5x^2", "15x^3", "15x^4", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 5x, find dy/dx at x = 4.", "13", "36", "8", "14", "dy/dx = 2x + 5."],
+["Mathematics", "Calculus", "Evaluate the integral of 2x from x = 1 to x = 6.", "35", "36", "10", "34", "The integral is x²: 36 − 1 = 35."],
+["Mathematics", "Statistics", "Find the mean of 11, 4, 7, 16, 7.", "9", "10", "8", "11", "The total is 45; divide by 5."],
+["Mathematics", "Statistics", "Find the mode of 11, 4, 7, 16, 7.", "7", "8", "6", "9", "7 appears most often."],
+["Mathematics", "Statistics", "Find the range of 11, 4, 7, 16, 7.", "12", "16", "4", "13", "Range = highest minus lowest."],
+["Mathematics", "Probability", "A bag has 5 red and 8 blue balls. One is picked at random. P(red) is:", "5/13", "8/13", "5/8", "1/2", "5 out of 13 balls are red."],
+["Mathematics", "Probability", "A bag has 5 red and 8 blue balls. One is picked at random. P(blue) is:", "8/13", "5/13", "5/8", "1/2", "8 out of 13 balls are blue."],
+["Mathematics", "Probability", "The probability of rain is 4/11. The probability of no rain is:", "7/11", "4/11", "1/11", "7/22", "Subtract from 1."],
+["Mathematics", "Sequences", "Find the 12th term of the A.P. with first term 5 and common difference 6.", "71", "77", "72", "70", "a + 11d = 5 + 66."],
+["Mathematics", "Sequences", "Sum of the first 10 terms of the A.P. with a = 5, d = 6:", "320", "640", "59", "321", "S = n/2 × [2a + (n − 1)d]."],
+["Mathematics", "Sequences", "Find the 5th term of the G.P. with first term 4 and common ratio 2.", "64", "128", "40", "65", "ar^4 = 4 × 16."],
+["Mathematics", "Sets", "n(A) = 18, n(B) = 12, n(A∩B) = 5. Find n(A∪B).", "25", "30", "35", "26", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 4 element(s)?", "16", "8", "17", "15", "The number of subsets is 2 raised to 4."],
+["Mathematics", "Sets", "In a class of 34, 16 offer French. How many do not?", "18", "16", "34", "19", "Subtract those who offer it from the total."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (6, 4) and (2, 5):", "22", "38", "23", "21", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (20, 48).", "52", "68", "28", "53", "Use √(x² + y²)."],
+["Mathematics", "Matrices and vectors", "a = (4, 5) and b = (3, 2). Find a + b.", "(7, 7)", "(6, 8)", "(12, 10)", "(1, 3)", "Add matching components."],
+["Mathematics", "Geometry", "Two angles of a triangle are 55° and 55°. Find the third.", "70°", "110°", "250°", "71°", "Angles of a triangle add to 180°."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 20/29. Find cos θ.", "21/29", "20/29", "20/21", "21/20", "The triangle has opposite 20, adjacent 21 and hypotenuse 29."],
+["Mathematics", "Trigonometry", "θ is acute and cos θ = 21/29. Find tan θ.", "20/21", "20/29", "21/29", "21/20", "The triangle has opposite 20, adjacent 21 and hypotenuse 29."],
+["Mathematics", "Trigonometry", "θ is acute and tan θ = 20/21. Find sin θ.", "20/29", "21/29", "20/21", "21/20", "The triangle has opposite 20, adjacent 21 and hypotenuse 29."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 5) and (4, 23).", "6", "7", "5", "8", "(change in y) ÷ (change in x) = 18/3 = 6."],
+["Mathematics", "Coordinate geometry", "Midpoint of (5, 7) and (9, 13):", "(7, 10)", "(10, 7)", "(2, 3)", "(14, 20)", "Average the x values and the y values."],
+["Mathematics", "Coordinate geometry", "Distance between (0, 0) and (15, 20):", "25 units", "35 units", "625 units", "26 units", "Use √(x² + y²)."],
+["Mathematics", "Calculus", "Differentiate y = 6x^4 with respect to x.", "24x^3", "6x^3", "24x^4", "24x^5", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 6x, find dy/dx at x = 5.", "16", "55", "10", "17", "dy/dx = 2x + 6."],
+["Mathematics", "Calculus", "Evaluate the integral of 2x from x = 1 to x = 7.", "48", "49", "12", "47", "The integral is x²: 49 − 1 = 48."],
+["Mathematics", "Statistics", "Find the mean of 12, 5, 8, 17, 8.", "10", "11", "9", "12", "The total is 50; divide by 5."],
+["Mathematics", "Statistics", "Find the mode of 12, 5, 8, 17, 8.", "8", "9", "7", "10", "8 appears most often."],
+["Mathematics", "Statistics", "Find the range of 12, 5, 8, 17, 8.", "12", "17", "5", "13", "Range = highest minus lowest."],
+["Mathematics", "Probability", "A bag has 6 red and 9 blue balls. One is picked at random. P(red) is:", "2/5", "3/5", "2/3", "1/2", "6 out of 15 balls are red."],
+["Mathematics", "Probability", "A bag has 6 red and 9 blue balls. One is picked at random. P(blue) is:", "3/5", "2/5", "2/3", "1/2", "9 out of 15 balls are blue."],
+["Mathematics", "Probability", "The probability of rain is 5/11. The probability of no rain is:", "6/11", "5/11", "1/11", "3/11", "Subtract from 1."],
+["Mathematics", "Sequences", "Find the 12th term of the A.P. with first term 6 and common difference 7.", "83", "90", "84", "82", "a + 11d = 6 + 77."],
+["Mathematics", "Sequences", "Sum of the first 10 terms of the A.P. with a = 6, d = 7:", "375", "750", "69", "376", "S = n/2 × [2a + (n − 1)d]."],
+["Mathematics", "Sequences", "Find the 5th term of the G.P. with first term 5 and common ratio 2.", "80", "160", "50", "81", "ar^4 = 5 × 16."],
+["Mathematics", "Sets", "n(A) = 20, n(B) = 13, n(A∩B) = 6. Find n(A∪B).", "27", "33", "39", "28", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 5 element(s)?", "32", "25", "10", "33", "The number of subsets is 2 raised to 5."],
+["Mathematics", "Sets", "In a class of 35, 17 offer French. How many do not?", "18", "17", "35", "19", "Subtract those who offer it from the total."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (7, 5) and (2, 6):", "32", "52", "33", "31", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (25, 60).", "65", "85", "35", "66", "Use √(x² + y²)."],
+["Mathematics", "Matrices and vectors", "a = (5, 6) and b = (3, 2). Find a + b.", "(8, 8)", "(7, 9)", "(15, 12)", "(2, 4)", "Add matching components."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 9/41. Find cos θ.", "40/41", "9/41", "9/40", "40/9", "The triangle has opposite 9, adjacent 40 and hypotenuse 41."],
+["Mathematics", "Trigonometry", "θ is acute and cos θ = 40/41. Find tan θ.", "9/40", "9/41", "40/41", "40/9", "The triangle has opposite 9, adjacent 40 and hypotenuse 41."],
+["Mathematics", "Trigonometry", "θ is acute and tan θ = 9/40. Find sin θ.", "9/41", "40/41", "9/40", "40/9", "The triangle has opposite 9, adjacent 40 and hypotenuse 41."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 6) and (4, 27).", "7", "8", "6", "9", "(change in y) ÷ (change in x) = 21/3 = 7."],
+["Mathematics", "Coordinate geometry", "Midpoint of (6, 8) and (10, 14):", "(8, 11)", "(11, 8)", "(2, 3)", "(16, 22)", "Average the x values and the y values."],
+["Mathematics", "Coordinate geometry", "Distance between (0, 0) and (18, 24):", "30 units", "42 units", "900 units", "31 units", "Use √(x² + y²)."],
+["Mathematics", "Calculus", "Differentiate y = 7x^2 with respect to x.", "14x", "7x", "14x^2", "14x^3", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 7x, find dy/dx at x = 6.", "19", "78", "12", "20", "dy/dx = 2x + 7."],
+["Mathematics", "Calculus", "Evaluate the integral of 2x from x = 1 to x = 8.", "63", "64", "14", "62", "The integral is x²: 64 − 1 = 63."],
+["Mathematics", "Statistics", "Find the mean of 13, 6, 9, 18, 9.", "11", "12", "10", "13", "The total is 55; divide by 5."],
+["Mathematics", "Statistics", "Find the mode of 13, 6, 9, 18, 9.", "9", "10", "8", "11", "9 appears most often."],
+["Mathematics", "Statistics", "Find the range of 13, 6, 9, 18, 9.", "12", "18", "6", "13", "Range = highest minus lowest."],
+["Mathematics", "Probability", "A bag has 7 red and 10 blue balls. One is picked at random. P(red) is:", "7/17", "10/17", "7/10", "1/2", "7 out of 17 balls are red."],
+["Mathematics", "Sequences", "Find the 12th term of the A.P. with first term 7 and common difference 8.", "95", "103", "96", "94", "a + 11d = 7 + 88."],
+["Mathematics", "Sequences", "Sum of the first 10 terms of the A.P. with a = 7, d = 8:", "430", "860", "79", "431", "S = n/2 × [2a + (n − 1)d]."],
+["Mathematics", "Sequences", "Find the 5th term of the G.P. with first term 6 and common ratio 2.", "96", "192", "60", "97", "ar^4 = 6 × 16."],
+["Mathematics", "Sets", "n(A) = 22, n(B) = 14, n(A∩B) = 7. Find n(A∪B).", "29", "36", "43", "30", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 6 element(s)?", "64", "36", "12", "65", "The number of subsets is 2 raised to 6."],
+["Mathematics", "Sets", "In a class of 36, 18 offer French. How many do not?", "18", "36", "19", "17", "Subtract those who offer it from the total."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (8, 6) and (2, 7):", "44", "68", "45", "43", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (30, 72).", "78", "102", "42", "79", "Use √(x² + y²)."],
+["Mathematics", "Matrices and vectors", "a = (6, 7) and b = (3, 2). Find a + b.", "(9, 9)", "(8, 10)", "(18, 14)", "(3, 5)", "Add matching components."],
+["Mathematics", "Trigonometry", "θ is acute and sin θ = 12/37. Find cos θ.", "35/37", "12/37", "12/35", "35/12", "The triangle has opposite 12, adjacent 35 and hypotenuse 37."],
+["Mathematics", "Coordinate geometry", "Find the gradient of the line through (1, 7) and (4, 31).", "8", "9", "7", "10", "(change in y) ÷ (change in x) = 24/3 = 8."],
+["Mathematics", "Calculus", "Differentiate y = 8x^3 with respect to x.", "24x^2", "8x^2", "24x^3", "24x^4", "Multiply by the power, then reduce the power by 1."],
+["Mathematics", "Calculus", "If y = x² + 8x, find dy/dx at x = 7.", "22", "105", "14", "23", "dy/dx = 2x + 8."],
+["Mathematics", "Sets", "n(A) = 24, n(B) = 15, n(A∩B) = 8. Find n(A∪B).", "31", "39", "47", "32", "n(A∪B) = n(A) + n(B) − n(A∩B)."],
+["Mathematics", "Sets", "How many subsets has a set with 7 element(s)?", "128", "49", "14", "129", "The number of subsets is 2 raised to 7."],
+["Mathematics", "Matrices and vectors", "Determinant of the matrix with rows (9, 7) and (2, 8):", "58", "86", "59", "57", "Determinant = ad − bc."],
+["Mathematics", "Matrices and vectors", "Find the magnitude of the vector (35, 84).", "91", "119", "49", "92", "Use √(x² + y²)."],
+["English", "Lexis", "Nearest in meaning to 'brief':", "short", "long", "brave", "clear", "The answer is 'short'."],
+["English", "Lexis", "Nearest in meaning to 'assist':", "help", "resist", "insist", "attend", "The answer is 'help'."],
+["English", "Lexis", "Nearest in meaning to 'purchase':", "buy", "sell", "pursue", "borrow", "The answer is 'buy'."],
+["English", "Lexis", "Nearest in meaning to 'annual':", "yearly", "daily", "monthly", "weekly", "The answer is 'yearly'."],
+["English", "Lexis", "Nearest in meaning to 'vacant':", "empty", "busy", "wide", "valuable", "The answer is 'empty'."],
+["English", "Lexis", "Nearest in meaning to 'conceal':", "hide", "reveal", "cancel", "collect", "The answer is 'hide'."],
+["English", "Lexis", "Opposite of 'arrive':", "depart", "reach", "return", "appear", "The answer is 'depart'."],
+["English", "Lexis", "Opposite of 'humble':", "proud", "meek", "poor", "simple", "The answer is 'proud'."],
+["English", "Lexis", "Opposite of 'permit':", "forbid", "allow", "admit", "grant", "The answer is 'forbid'."],
+["English", "Lexis", "Opposite of 'increase':", "reduce", "enlarge", "raise", "multiply", "The answer is 'reduce'."],
+["English", "Lexis", "Opposite of 'transparent':", "opaque", "clear", "glassy", "bright", "The answer is 'opaque'."],
+["English", "Lexis", "Opposite of 'optimistic':", "pessimistic", "hopeful", "cheerful", "confident", "The answer is 'pessimistic'."],
+["English", "Structure", "Each of the students ___ a book.", "has", "have", "are having", "were having", "'Each' takes a singular verb."],
+["English", "Structure", "She is the ___ of the two sisters.", "taller", "tallest", "most tall", "more taller", "Use the comparative for two."],
+["English", "Structure", "I have ___ finished my homework.", "already", "yet", "ago", "still not", "'Already' is used in this positive statement."],
+["English", "Structure", "The man ___ car was stolen is here.", "whose", "who", "whom", "which", "'Whose' shows possession."],
+["English", "Structure", "He insisted ___ paying the bill.", "on", "in", "at", "for", "The expression is 'insist on'."],
+["English", "Structure", "By the time we got there, the bus ___.", "had left", "has left", "leaves", "will leave", "The earlier past action takes the past perfect."],
+["English", "Structure", "Neither Ada nor her brothers ___ at home.", "are", "is", "was", "has been", "The verb agrees with the nearer subject, 'brothers'."],
+["English", "Structure", "We have very ___ information.", "little", "few", "many", "a number of", "'Information' is uncountable."],
+["English", "Structure", "She asked me where ___.", "I lived", "did I live", "do I live", "lived I", "Reported questions use statement word order."],
+["English", "Structure", "If it rains, we ___ at home.", "will stay", "would have stayed", "stayed", "had stayed", "A likely condition takes 'will'."],
+["English", "Oral English", "Which word has a silent 'w'?", "write", "wind", "swim", "twin", "The w before r is not sounded."],
+["English", "Oral English", "Which word has a silent 'l'?", "half", "help", "milk", "salt", "'Half' is said without the l."],
+["English", "Oral English", "Which word has a silent 't'?", "listen", "after", "faster", "winter", "The t in 'listen' is not sounded."],
+["English", "Oral English", "Which word has a silent 'h'?", "hour", "house", "hope", "hand", "'Hour' begins with a vowel sound."],
+["English", "Oral English", "Which word rhymes with 'blue'?", "shoe", "blow", "foe", "toe", "Both end in a long oo sound."],
+["English", "Oral English", "Which word rhymes with 'there'?", "bear", "here", "beer", "were", "Both end with the same air sound."],
+["English", "Oral English", "Which word rhymes with 'though'?", "go", "cow", "through", "tough", "'Though' ends with the oh sound."],
+["English", "Oral English", "The 'gh' in 'laugh' sounds like:", "f", "g", "h", "a silent letter", "'Laugh' ends with an f sound."],
+["English", "Oral English", "The 'ph' in 'phone' sounds like:", "f", "p", "v", "h", "'Ph' here is pronounced f."],
+["English", "Oral English", "Where is the main stress in 'banana'?", "second syllable", "first syllable", "third syllable", "no syllable", "ba-NA-na."],
+["English", "Oral English", "Where is the main stress in 'important'?", "second syllable", "first syllable", "third syllable", "no syllable", "im-POR-tant."],
+["English", "Oral English", "Where is the main stress in 'beautiful'?", "first syllable", "second syllable", "third syllable", "no syllable", "BEAU-ti-ful."],
+["English", "Oral English", "How many syllables are in 'family' when fully pronounced?", "three", "one", "two", "four", "fa-mi-ly."],
+["English", "Comprehension", "Amina wakes at five each morning to fetch water before school. Although the walk is long, she uses it to recite the day's lessons. Her classmates once laughed at the habit, but they stopped when she came first in the term examination.<br><br>When does Amina wake?", "At five", "At six", "At noon", "After school", "The passage supports 'At five'."],
+["English", "Comprehension", "Amina wakes at five each morning to fetch water before school. Although the walk is long, she uses it to recite the day's lessons. Her classmates once laughed at the habit, but they stopped when she came first in the term examination.<br><br>Why does she walk?", "To fetch water", "To visit friends", "To sell goods", "To exercise only", "The passage supports 'To fetch water'."],
+["English", "Comprehension", "Amina wakes at five each morning to fetch water before school. Although the walk is long, she uses it to recite the day's lessons. Her classmates once laughed at the habit, but they stopped when she came first in the term examination.<br><br>What does she do while walking?", "Recites lessons", "Sings for money", "Sleeps", "Reads a newspaper", "The passage supports 'Recites lessons'."],
+["English", "Comprehension", "Amina wakes at five each morning to fetch water before school. Although the walk is long, she uses it to recite the day's lessons. Her classmates once laughed at the habit, but they stopped when she came first in the term examination.<br><br>Why did her classmates stop laughing?", "She came first", "She moved away", "She stopped walking", "The teacher left", "The passage supports 'She came first'."],
+["English", "Comprehension", "Amina wakes at five each morning to fetch water before school. Although the walk is long, she uses it to recite the day's lessons. Her classmates once laughed at the habit, but they stopped when she came first in the term examination.<br><br>Which word best describes Amina?", "diligent", "careless", "lazy", "proud", "The passage supports 'diligent'."],
+["English", "Comprehension", "A village once cut down its trees to sell firewood. For a year the traders earned good money. When the rains came, however, the soil washed into the river and the harvest failed. The elders then ruled that anyone who felled a tree must plant two.<br><br>Why were the trees cut?", "To sell firewood", "To build a school", "To make a road", "To stop floods", "The passage supports 'To sell firewood'."],
+["English", "Comprehension", "A village once cut down its trees to sell firewood. For a year the traders earned good money. When the rains came, however, the soil washed into the river and the harvest failed. The elders then ruled that anyone who felled a tree must plant two.<br><br>How long did traders earn well?", "A year", "A week", "Ten years", "One day", "The passage supports 'A year'."],
+["English", "Comprehension", "A village once cut down its trees to sell firewood. For a year the traders earned good money. When the rains came, however, the soil washed into the river and the harvest failed. The elders then ruled that anyone who felled a tree must plant two.<br><br>What followed the rains?", "Soil washed away", "The harvest doubled", "Trees grew at once", "Prices of water fell", "The passage supports 'Soil washed away'."],
+["English", "Comprehension", "A village once cut down its trees to sell firewood. For a year the traders earned good money. When the rains came, however, the soil washed into the river and the harvest failed. The elders then ruled that anyone who felled a tree must plant two.<br><br>What rule did the elders make?", "Plant two for each tree", "Never cook with wood", "Leave the village", "Sell the river", "The passage supports 'Plant two for each tree'."],
+["English", "Comprehension", "A village once cut down its trees to sell firewood. For a year the traders earned good money. When the rains came, however, the soil washed into the river and the harvest failed. The elders then ruled that anyone who felled a tree must plant two.<br><br>The main lesson is that:", "quick gain can cause later loss", "rain is always harmful", "trading is wrong", "elders dislike money", "The passage supports 'quick gain can cause later loss'."],
+["English", "Comprehension", "Mr. Bello keeps a small shop near the motor park. He writes every sale in an exercise book, even a single sachet of water. His neighbour calls this a waste of time, yet at month end only Mr. Bello knows whether he made a profit.<br><br>Where is the shop?", "Near the motor park", "Inside a school", "By the river", "In a bank", "The passage supports 'Near the motor park'."],
+["English", "Comprehension", "Mr. Bello keeps a small shop near the motor park. He writes every sale in an exercise book, even a single sachet of water. His neighbour calls this a waste of time, yet at month end only Mr. Bello knows whether he made a profit.<br><br>What does Mr. Bello record?", "Every sale", "Only large sales", "Only debts", "The weather", "The passage supports 'Every sale'."],
+["English", "Comprehension", "Mr. Bello keeps a small shop near the motor park. He writes every sale in an exercise book, even a single sachet of water. His neighbour calls this a waste of time, yet at month end only Mr. Bello knows whether he made a profit.<br><br>How does the neighbour view the habit?", "As a waste of time", "As very wise", "As unlawful", "As generous", "The passage supports 'As a waste of time'."],
+["English", "Comprehension", "Mr. Bello keeps a small shop near the motor park. He writes every sale in an exercise book, even a single sachet of water. His neighbour calls this a waste of time, yet at month end only Mr. Bello knows whether he made a profit.<br><br>What advantage does Mr. Bello have?", "He knows if he profits", "He pays no rent", "He sells more water", "He has no neighbours", "The passage supports 'He knows if he profits'."],
+["English", "Comprehension", "Mr. Bello keeps a small shop near the motor park. He writes every sale in an exercise book, even a single sachet of water. His neighbour calls this a waste of time, yet at month end only Mr. Bello knows whether he made a profit.<br><br>The passage encourages:", "careful record keeping", "closing early", "selling only water", "ignoring profit", "The passage supports 'careful record keeping'."],
+["English", "Comprehension", "Phones can help a student or distract him. Chidi used to scroll until midnight and dozed in class. He now switches off data while studying and practises questions for thirty minutes. His scores have risen, and he sleeps better.<br><br>What did Chidi do until midnight?", "Scroll on his phone", "Fetch water", "Attend lessons", "Cook", "The passage supports 'Scroll on his phone'."],
+["English", "Comprehension", "Phones can help a student or distract him. Chidi used to scroll until midnight and dozed in class. He now switches off data while studying and practises questions for thirty minutes. His scores have risen, and he sleeps better.<br><br>What was the effect in class?", "He dozed", "He led the class", "He argued", "He left early", "The passage supports 'He dozed'."],
+["English", "Comprehension", "Phones can help a student or distract him. Chidi used to scroll until midnight and dozed in class. He now switches off data while studying and practises questions for thirty minutes. His scores have risen, and he sleeps better.<br><br>What does he do while studying now?", "Switches off data", "Calls friends", "Watches films", "Buys more data", "The passage supports 'Switches off data'."],
+["English", "Comprehension", "Phones can help a student or distract him. Chidi used to scroll until midnight and dozed in class. He now switches off data while studying and practises questions for thirty minutes. His scores have risen, and he sleeps better.<br><br>How long does he practise?", "Thirty minutes", "Three hours", "Five minutes", "All night", "The passage supports 'Thirty minutes'."],
+["English", "Comprehension", "Phones can help a student or distract him. Chidi used to scroll until midnight and dozed in class. He now switches off data while studying and practises questions for thirty minutes. His scores have risen, and he sleeps better.<br><br>The writer's view of phones is that they:", "can help or harm", "are always harmful", "are always useful", "should be banned", "The passage supports 'can help or harm'."]];
+const SYL=`Use of English|Comprehension and summary; lexis and structure; oral forms; prescribed reading text
+Mathematics|Number and numeration; algebra; geometry and trigonometry; calculus; statistics and probability
+Physics|Measurement and units; motion, forces and energy; heat; waves and optics; electricity and magnetism; atomic physics
+Chemistry|Separation techniques; atomic structure and bonding; stoichiometry; acids, bases and salts; redox; organic chemistry; industrial chemistry
+Biology|Cells; classification; nutrition; transport and respiration; reproduction; ecology; genetics; evolution
+Agricultural Science|Soils; crop production; animal production; farm tools; agricultural economics and extension
+Geography|Map reading; physical geography; human and economic geography; geography of Nigeria
+Literature in English|Drama; prose; poetry; literary terms; the current set texts
+Government|Basic concepts; constitutions; organs of government; political parties and elections; Nigerian political history; international organisations
+History|Nigeria before 1900; colonial rule; independence; Nigeria since 1960; wider African history
+Christian Religious Studies|Themes from the Old Testament; the Gospels; Acts and the Epistles
+Islamic Studies|Qur'an and Hadith; Tawhid and Fiqh; Islamic history and civilisation
+Economics|Demand and supply; production; market structures; money and banking; public finance; national income; trade; development
+Commerce|Trade; business units; banking and finance; insurance; transport; warehousing; marketing
+Financial Accounting|Double entry; books of account; final accounts; partnerships; companies; public sector accounts
+Civic Education|Citizenship; values; human rights; democracy; rule of law
+Computer Studies|Computer basics; hardware and software; data processing; spreadsheets; networks; internet safety`.split("\n").map(x=>x.split("|"));
+const CRS=`Medicine and Surgery|Physics, Chemistry, Biology
+Nursing|Physics, Chemistry, Biology
+Pharmacy|Physics, Chemistry, Biology
+Medical Laboratory Science|Physics, Chemistry, Biology
+Biochemistry|Chemistry, Biology, and Physics or Mathematics
+Microbiology|Biology, Chemistry, and Physics or Mathematics
+Engineering|Mathematics, Physics, Chemistry
+Computer Science|Mathematics, Physics, and one other relevant subject
+Architecture|Mathematics, Physics, and one of Chemistry, Geography, Art
+Agriculture|Chemistry, Biology or Agricultural Science, and Mathematics or Physics
+Law|Three Arts or Social Science subjects, usually including Literature
+Mass Communication|Three Arts or Social Science subjects
+English|Literature in English and two other Arts or Social Science subjects
+Political Science|Government or History, and two other relevant subjects
+Economics|Mathematics, Economics, and one other relevant subject
+Accounting|Mathematics, Economics, and one other relevant subject
+Business Administration|Mathematics, Economics, and one other relevant subject
+Education|Three subjects matching the teaching subject chosen`.split("\n").map(x=>x.split("|"));
+function courses(v){$("cr").innerHTML=CRS.filter(c=>c[0].toLowerCase().includes(v.toLowerCase())).map(c=>`<div class="c"><b>${c[0]}</b><br>Use of English, ${c[1]}</div>`).join("")||"<p>Not listed. Check IBASS.</p>"}
+function topics(){const s=$("s").value;$("tp").innerHTML=opts(["All topics",...new Set(Q.filter(q=>q[0]==s).map(q=>q[1]))])}
 const SUB=[...new Set(Q.map(q=>q[0]))];
 let D={tries:[],plan:[]};try{Object.assign(D,JSON.parse(localStorage.kratos||"{}"))}catch(e){}
 const save=()=>{try{localStorage.kratos=JSON.stringify(D)}catch(e){}};
@@ -143,15 +418,15 @@ const $=i=>document.getElementById(i),opts=a=>a.map(x=>`<option>${x}</option>`).
 const avg=a=>a.length?Math.round(a.reduce((n,t)=>n+t.ok,0)/a.reduce((n,t)=>n+t.n,0)*100):0;
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 let tab="Home",ex=null,tick;
-function go(t){tab=t;clearInterval(tick);ex=null;draw()}
+function go(t){if(ex&&!confirm("Cancel this exam? Your answers will not be saved."))return;tab=t;clearInterval(tick);ex=null;draw()}
 function draw(){
  const m=$("m");
  if(!open()){$("n").innerHTML="";m.innerHTML=`<div class="hero"><h1>Kratos</h1>Practise better for JAMB and WAEC.</div><div class="c">Give your school this device ID:<div class="big">${D.dev}</div><input id="pin" placeholder="PIN e.g. KAD-001-XXXXXXX"><button class="go" onclick="unlock()">Unlock app</button><button onclick="D.trial=D.trial||Date.now();save();open()?draw():alert('Your free trial has ended. Enter a PIN.')">Start 14-day free trial</button></div>`;return}
  $("n").innerHTML=["Home","Syllabus","Exam","Plan","Progress"].map(t=>`<button class="${t==tab?'on':''}" onclick="go('${t}')">${t}</button>`).join("");
  const n=D.tries.reduce((s,t)=>s+t.n,0);
  if(tab=="Home")m.innerHTML=`<div class="hero">Your average score<div class="big">${avg(D.tries)}%</div>${n} questions practised</div><div class="c"><h2>Today</h2>${esc(D.plan[(new Date().getDay()+6)%7]||"Create your timetable under Plan.")}</div><button class="go" onclick="go('Exam')">Start practice</button>`+(D.pin?"":`<div class="c">Your device ID<div class="big">${D.dev}</div><input id="pin" placeholder="Enter your school PIN"><button class="go" onclick="unlock()">Unlock for the year</button></div>`);
- if(tab=="Syllabus")m.innerHTML=`<h2>Syllabus (sample outline)</h2>${SUB.map(s=>`<div class="c"><b>${s}</b><br>${[...new Set(Q.filter(q=>q[0]==s).map(q=>q[1]))].join(", ")}</div>`).join("")}<h2>Course subject combinations</h2><div class="c"><b>Medicine:</b> English, Physics, Chemistry, Biology</div><div class="c"><b>Engineering:</b> English, Mathematics, Physics, Chemistry</div><p>Confirm every combination and topic in the current JAMB brochure and syllabus.</p>`;
- if(tab=="Exam")m.innerHTML=`<h2>Exam mode</h2><label>Subject<select id="s">${opts(["All subjects",...SUB])}</select></label><label>Number of questions<input id="num" type="number" value="10" min="1"></label><label>Minutes<input id="min" type="number" value="10" min="1"></label><button class="go" onclick="start()">Start exam</button>`;
+ if(tab=="Syllabus"){m.innerHTML=`<h2>Syllabus outline</h2>${SYL.map(([s,t])=>`<details class="c"><summary><b>${s}</b></summary>${t}</details>`).join("")}<h2>Course brochure</h2><input placeholder="Search a course, e.g. Law" oninput="courses(this.value)"><div id="cr"></div><p>This is a summary guide. Universities differ, so confirm on JAMB's official site, ibass.jamb.gov.ng, before registering.</p>`;courses("")}
+ if(tab=="Exam")m.innerHTML=`<h2>Exam mode</h2><label>Subject<select id="s" onchange="topics()">${opts(["All subjects",...SUB])}</select></label><label>Topic<select id="tp"><option>All topics</option></select></label><label>Number of questions<input id="num" type="number" value="10" min="1"></label><label>Minutes<input id="min" type="number" value="10" min="1"></label><button class="go" onclick="start()">Start exam</button>`;
  if(tab=="Plan")m.innerHTML=`<h2>Study planner</h2><label>Weakest subject<select id="w">${opts(SUB)}</select></label><label>Months to exam<input id="mo" type="number" value="3" min="1"></label><label>Daily reading time<input id="tm" type="time" value="16:00"></label><button class="go" onclick="plan()">Create timetable</button>${D.plan.map(p=>`<div class="c">${esc(p)}</div>`).join("")}${D.plan.length?`<div class="c"><b>Set your reminder</b><br>Open your phone's Clock app, add an alarm for ${D.time}, set it to repeat every day and name it Kratos. When it rings, open Kratos to see the day's subject.</div>`:''}`;
  if(tab=="Progress"){const r=SUB.map(s=>[s,D.tries.filter(t=>t.s==s)]).filter(x=>x[1].length);
   const msg=`Kratos report: ${n} questions practised, average score ${avg(D.tries)}%.`;
@@ -159,14 +434,14 @@ function draw(){
 }
 function unlock(){const p=$("pin").value.trim().toUpperCase(),i=p.lastIndexOf("-"),serial=p.slice(0,i);
  if(i>0&&p.slice(i+1)==sig(serial+D.dev)){D.pin=p;save();draw()}else alert("This PIN does not match this phone. Check it with your school.")}
-function start(){const s=$("s").value,pool=mix(Q.filter(q=>s=="All subjects"||q[0]==s)).slice(0,Math.max(1,+$("num").value||10));
+function start(){const s=$("s").value,tp=$("tp").value,pool=mix(Q.filter(q=>(s=="All subjects"||q[0]==s)&&(tp=="All topics"||q[1]==tp))).slice(0,Math.max(1,+$("num").value||10));
  ex={q:pool.map(q=>({q,o:mix(q.slice(3,7))})),a:[],end:Date.now()+Math.max(1,+$("min").value||10)*6e4};
- $("m").innerHTML=`<div id="t"></div>`+ex.q.map((x,i)=>`<div class="c"><b>${i+1}. ${x.q[2]}</b>${x.o.map((o,j)=>`<button class="opt" onclick="pick(this,${i},${j})">${o}</button>`).join("")}</div>`).join("")+`<button class="go" onclick="finish()">Finish exam</button>`;
+ $("m").innerHTML=`<div id="t"></div>`+ex.q.map((x,i)=>`<div class="c"><b>${i+1}. ${x.q[2]}</b>${x.o.map((o,j)=>`<button class="opt" onclick="pick(this,${i},${j})">${o}</button>`).join("")}</div>`).join("")+`<button class="go" onclick="finish()">Finish exam</button><button onclick="go('Exam')">Cancel exam</button>`;
  const run=()=>{const l=Math.max(0,Math.ceil((ex.end-Date.now())/1000));$("t").textContent=`Time left ${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`;if(!l)finish()};tick=setInterval(run,500);run();scrollTo(0,0)}
 function pick(b,i,j){[...b.parentNode.querySelectorAll("button")].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");ex.a[i]=j}
 function finish(){clearInterval(tick);let ok=0;const by={};
  const rev=ex.q.map((x,i)=>{const y=x.o[ex.a[i]],r=y==x.q[3],s=x.q[0];by[s]=by[s]||{s,ok:0,n:0};by[s].n++;if(r){ok++;by[s].ok++}return`<div class="c"><b>${r?"✅":"❌"} ${x.q[2]}</b><br>Your answer: ${y||"none"}<br>Correct: ${x.q[3]}<br>${x.q[7]}</div>`}).join("");
- D.tries.push(...Object.values(by));save();
+ D.tries.push(...Object.values(by));save();ex=null;
  $("m").innerHTML=`<div class="hero">You scored<div class="big">${ok}/${ex.q.length}</div>${Math.round(ok/ex.q.length*100)}%</div>${rev}<button class="go" onclick="go('Home')">Done</button>`;scrollTo(0,0)}
 function plan(){const w=$("w").value,o=SUB.filter(s=>s!=w),t=$("tm").value||"16:00",days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
  D.time=t;D.months=+$("mo").value||3;D.plan=days.map((d,i)=>`${d} ${t}: ${i%2==0&&i<6?w:i==6?"Timed mock exam":o[(i>>1)%o.length]}`);
