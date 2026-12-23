@@ -2080,13 +2080,16 @@ function draw(){
 }
 function unlock(){const p=$("pin").value.trim().toUpperCase(),i=p.lastIndexOf("-"),serial=p.slice(0,i);
  if(i>0&&p.slice(i+1)==sig(serial+D.dev)){D.pin=p;save();draw()}else alert("This PIN does not match this phone. Check it with your school.")}
-function start(){const s=$("s").value,tp=$("tp").value,pool=mix(Q.filter(q=>(s=="All subjects"||q[0]==s)&&(tp=="All topics"||q[1]==tp))).slice(0,Math.max(1,+$("num").value||10));
+function part(q){const i=/^(Cloze|Comprehension)$/.test(q[1])?q[2].lastIndexOf("<br><br>"):-1;return i<0?["",q[2]]:[q[2].slice(0,i),q[2].slice(i+8).replace(/<\/?b>/g,"")]}
+function grouped(a){const g=new Map(),gap=q=>+(part(q)[1].match(/\[(\d+)\]/)||[0,0])[1];a.forEach(q=>{const k=part(q)[0]||q;g.has(k)?g.get(k).push(q):g.set(k,[q])});return[...g.values()].flatMap(x=>x.sort((m,n)=>gap(m)-gap(n)))}
+function head(i){const p=part(ex.q[i].q)[0];return p&&(!i||p!=part(ex.q[i-1].q)[0])?`<div class="c">${p}</div>`:""}
+function start(){const s=$("s").value,tp=$("tp").value,pool=grouped(mix(Q.filter(q=>(s=="All subjects"||q[0]==s)&&(tp=="All topics"||q[1]==tp)))).slice(0,Math.max(1,+$("num").value||10));
  ex={q:pool.map(q=>({q,o:mix(q.slice(3,7))})),a:[],end:Date.now()+Math.max(1,+$("min").value||10)*6e4};
- $("m").innerHTML=`<div id="t"></div>`+ex.q.map((x,i)=>`<div class="c"><b>${i+1}. ${x.q[2]}</b>${x.o.map((o,j)=>`<button class="opt" onclick="pick(this,${i},${j})">${o}</button>`).join("")}</div>`).join("")+`<button class="go" onclick="finish()">Finish exam</button><button onclick="go('Exam')">Cancel exam</button>`;
+ $("m").innerHTML=`<div id="t"></div>`+ex.q.map((x,i)=>head(i)+`<div class="c"><b>${i+1}. ${part(x.q)[1]}</b>${x.o.map((o,j)=>`<button class="opt" onclick="pick(this,${i},${j})">${o}</button>`).join("")}</div>`).join("")+`<button class="go" onclick="finish()">Finish exam</button><button onclick="go('Exam')">Cancel exam</button>`;
  const run=()=>{const l=Math.max(0,Math.ceil((ex.end-Date.now())/1000));$("t").textContent=`Time left ${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`;if(!l)finish()};tick=setInterval(run,500);run();scrollTo(0,0)}
 function pick(b,i,j){[...b.parentNode.querySelectorAll("button")].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");ex.a[i]=j}
 function finish(){clearInterval(tick);let ok=0;const by={};
- const rev=ex.q.map((x,i)=>{const y=x.o[ex.a[i]],r=y==x.q[3],s=x.q[0];by[s]=by[s]||{s,ok:0,n:0};by[s].n++;if(r){ok++;by[s].ok++}return`<div class="c"><b>${r?"✅":"❌"} ${x.q[2]}</b><br>Your answer: ${y||"none"}<br>Correct: ${x.q[3]}<br>${x.q[7]}</div>`}).join("");
+ const rev=ex.q.map((x,i)=>{const y=x.o[ex.a[i]],r=y==x.q[3],s=x.q[0];by[s]=by[s]||{s,ok:0,n:0};by[s].n++;if(r){ok++;by[s].ok++}return head(i)+`<div class="c"><b>${r?"✅":"❌"} ${part(x.q)[1]}</b><br>Your answer: ${y||"none"}<br>Correct: ${x.q[3]}<br>${x.q[7]}</div>`}).join("");
  D.tries.push(...Object.values(by));save();
  $("m").innerHTML=`<div class="hero">You scored<div class="big">${ok}/${ex.q.length}</div>${Math.round(ok/ex.q.length*100)}%</div>${rev}<button class="go" onclick="go('Home')">Done</button>`;ex=null;scrollTo(0,0)}
 function plan(){const w=$("w").value,o=SUB.filter(s=>s!=w),t=$("tm").value||"16:00",days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
